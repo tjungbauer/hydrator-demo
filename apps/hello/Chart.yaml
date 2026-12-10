@@ -1,0 +1,5 @@
+apiVersion: v2
+name: hello
+description: Small demo application for the Argo CD Source Hydrator
+type: application
+version: 0.1.0
