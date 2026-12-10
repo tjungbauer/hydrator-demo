@@ -1,0 +1,33 @@
+apiVersion: v1
+data:
+  GREETING: hello from prod
+kind: ConfigMap
+metadata:
+  name: hello-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+        - envFrom:
+            - configMapRef:
+                name: hello-config
+          image: registry.access.redhat.com/ubi9/httpd-24
+          name: httpd
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi

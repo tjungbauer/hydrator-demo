@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/tjungbauer/hydrator-demo",
+  "drySha": "fbcbff7bd4c1e092b16ef41ddb30ad26d6387abd",
+  "commands": [
+    "helm template hello-prod . --namespace hello-prod --values ./apps/hello/values-prod.yaml --include-crds"
+  ]
+}
