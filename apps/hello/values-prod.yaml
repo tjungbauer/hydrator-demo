@@ -1,2 +1,2 @@
-greeting: "hello from prod"
+greeting: "hello from prod, version 2"
 replicas: 2
